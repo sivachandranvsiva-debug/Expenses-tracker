@@ -31,10 +31,10 @@ Screenshots are not included yet. Before publishing any, capture the app with sy
 
 Requirements: Node.js or Python 3, and a modern browser with IndexedDB and service-worker support.
 
-1. Open PowerShell and change to the project folder:
+1. Open PowerShell and change to the project folder. Replace the placeholder with your local project path:
 
    ```powershell
-   cd "C:\Users\vsiva\OneDrive\Documents\Expenses tracker"
+   cd "<path-to-project-folder>"
    ```
 
 2. Start a local static web server. The following uses Node.js built-in modules and installs no packages:
