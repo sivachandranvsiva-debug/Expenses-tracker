@@ -51,9 +51,25 @@ Do not use `file://` when you need service-worker/offline support. `file://`, `h
 
 ## Offline use and installation
 
-The service worker (`service-worker.js`, cache `paisa-expense-tracker-v15`) precaches the application shell and local assets after the first successful online visit. Allow installation to finish, then reload the same address once before testing offline. Later visits can load the cached shell and use IndexedDB without a network connection.
+The service worker (`service-worker.js`, cache `paisa-expense-tracker-v16`) precaches the application shell and local assets after the first successful online visit. Allow installation to finish, then reload the same address once before testing offline. Later visits can load the cached shell and use IndexedDB without a network connection. Its cache is separate from IndexedDB: updating the app shell does not delete financial records.
 
-The app's data is local to the browser profile. Offline changes do not synchronize to other devices or browser profiles. Browser PWA installation is available only where the browser offers it; localhost is treated as a secure context by modern browsers.
+For installation on phones and laptops, publish the repository with GitHub Pages and use its HTTPS URL (for example, `https://<username>.github.io/<repository>/`). Keep using that same URL; the relative manifest, service-worker, and asset paths support the repository subpath used by GitHub Pages.
+
+### Android (Chrome)
+
+1. Open the GitHub Pages URL in Chrome and let the first online load finish so the app shell can be cached.
+2. Open Chrome's menu and choose **Install app**. If Chrome instead offers **Add to Home screen**, choose the install option when prompted (not just a shortcut).
+3. Launch Paisa from the installed app icon. Reload once while online before relying on offline use.
+
+### Windows (Chrome or Edge)
+
+1. Open the same GitHub Pages URL in Chrome or Edge and let the first online load finish.
+2. In Chrome, use the install icon in the address bar or the browser menu's **Install page as app** option. In Edge, use **Apps → Install this site as an app** from the browser menu.
+3. Launch Paisa from the installed app or Start menu. Reload once while online before relying on offline use.
+
+Browser and operating-system menu labels can vary by version. These steps install the website as a browser-managed app; they do not create an APK or Windows EXE.
+
+The app's data is local to each browser profile and origin. Installing the same app URL on a phone and laptop does not synchronize records between them; offline changes remain on that device. To move records between them, use **Settings → Backup & restore** to export and import a JSON backup.
 
 ## Local data storage
 

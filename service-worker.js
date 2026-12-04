@@ -1,4 +1,4 @@
-const CACHE = "paisa-expense-tracker-v15";
+const CACHE = "paisa-expense-tracker-v16";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./script.js",
   "./manifest.json", "./js/app.js", "./js/database.js", "./js/utils.js",

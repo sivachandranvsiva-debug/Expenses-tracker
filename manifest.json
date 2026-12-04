@@ -1,7 +1,9 @@
 {
   "name": "Paisa Personal Expense Tracker",
   "short_name": "Paisa",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f6f7fb",
   "theme_color": "#6757d9",
