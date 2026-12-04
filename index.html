@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c5ce7">
+  <title>Paisa - Expense Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/pie-chart.svg">
+  <link rel="apple-touch-icon" href="assets/icons/pie-chart-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><img class="brand-mark" src="assets/icons/pie-chart.svg" alt="Paisa pie chart"><span>Paisa</span></div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span><b>Dashboard</b></button>
+        <button class="nav-item" data-view="transactions"><span>⇄</span><b>Transactions</b></button>
+        <button class="nav-item" data-view="accounts"><span>▤</span><b>Accounts</b></button>
+        <button class="nav-item" data-view="categories"><span>◫</span><b>Categories</b></button>
+        <button class="nav-item" data-view="budgets"><span>◎</span><b>Budgets</b></button>
+        <button class="nav-item" data-view="recurring"><span>↻</span><b>Recurring</b></button>
+        <button class="nav-item" data-view="reports"><span>▥</span><b>Reports</b></button>
+        <button class="nav-item" data-view="goals"><span>◇</span><b>Savings Goals</b></button>
+        <button class="nav-item" data-view="settings"><span>⚙</span><b>Settings</b></button>
+      </nav>
+      <button class="sidebar-collapse" id="sidebarCollapse" aria-label="Collapse sidebar">‹</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="connection-pill" id="connectionStatus"><i></i><b>Online</b></span>
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme">☾</button>
+          <button class="primary-button" id="quickAdd"><span>＋</span> Add transaction</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="stat-grid">
+          <article class="stat-card balance-card"><div class="stat-icon">₹</div><div><p>Total balance</p><h2 id="statBalance">₹0</h2><small id="balanceSub">All accounts</small></div></article>
+          <article class="stat-card"><div class="stat-icon income">↙</div><div><p>Total income</p><h2 id="statIncome">₹0</h2><small id="incomeSub">This month</small></div></article>
+          <article class="stat-card"><div class="stat-icon expense">↗</div><div><p>Total expenses</p><h2 id="statExpenses">₹0</h2><small id="expenseSub">This month</small></div></article>
+          <article class="stat-card"><div class="stat-icon savings">◇</div><div><p>Net cash flow</p><h2 id="statNet">₹0</h2><small id="netSub">Income minus expenses</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel trend-panel"><div class="panel-head"><div><p class="eyebrow">Overview</p><h3>Spending trend</h3></div><select id="trendRange" aria-label="Trend range"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select></div><canvas id="trendChart" height="220"></canvas></article>
+          <article class="panel budget-panel"><div class="panel-head"><div><p class="eyebrow">Monthly budget</p><h3 id="budgetTitle">No budget set</h3></div><button class="text-button" data-go="budgets">Manage</button></div><div id="budgetProgress"></div></article>
+          <article class="panel categories-panel"><div class="panel-head"><div><p class="eyebrow">This month</p><h3>Top categories</h3></div></div><div id="topCategories"></div></article>
+          <article class="panel recent-panel"><div class="panel-head"><div><p class="eyebrow">Latest activity</p><h3>Recent transactions</h3></div><button class="text-button" data-go="transactions">View all</button></div><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th class="right">Amount</th></tr></thead><tbody id="recentTable"></tbody></table></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-transactions">
+        <div class="toolbar">
+          <div class="search-box">⌕ <input id="transactionSearch" type="search" placeholder="Search transactions" aria-label="Search transactions"></div>
+          <select id="filterType" aria-label="Filter by type"><option value="">All types</option><option value="expense">Expense</option><option value="income">Income</option><option value="transfer">Transfer</option></select>
+          <select id="filterAccount" aria-label="Filter by account"><option value="">All accounts</option></select>
+          <select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+          <input id="filterStart" type="date" aria-label="Start date"><input id="filterEnd" type="date" aria-label="End date">
+          <select id="sortTransactions" aria-label="Sort transactions"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amount-desc">Highest amount</option><option value="amount-asc">Lowest amount</option></select>
+        </div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Type</th><th>Category</th><th>Account</th><th>Date</th><th class="right">Amount</th><th></th></tr></thead><tbody id="transactionsTable"></tbody></table></div></article>
+      </section>
+
+      <section class="view" id="view-accounts"><div class="section-head"><div><p class="eyebrow">Wallets</p><h2>Accounts</h2></div><button class="primary-button" data-modal="account">＋ Add account</button></div><div class="card-grid" id="accountsGrid"></div></section>
+      <section class="view" id="view-categories"><div class="section-head"><div><p class="eyebrow">Organization</p><h2>Categories</h2></div><button class="primary-button" data-modal="category">＋ Add category</button></div><div id="categoriesGrid" class="category-columns"></div></section>
+      <section class="view" id="view-budgets"><div class="section-head"><div><p class="eyebrow">Planning</p><h2>Budgets</h2></div><button class="primary-button" data-modal="budget">＋ Set budget</button></div><div id="budgetsGrid" class="card-grid"></div></section>
+      <section class="view" id="view-recurring"><div class="section-head"><div><p class="eyebrow">Automation</p><h2>Recurring transactions</h2></div><button class="primary-button" data-modal="recurring">＋ Add recurring</button></div><div class="card-grid" id="recurringGrid"></div></section>
+      <section class="view" id="view-reports">
+        <div class="section-head"><div><p class="eyebrow">Analytics</p><h2>Reports</h2></div><select id="reportPeriod" aria-label="Report period"><option value="daily">Today</option><option value="weekly">Last 7 days</option><option value="month">This month</option><option value="quarter">This quarter</option><option value="year">This year</option><option value="all">All time</option></select></div>
+        <div class="stat-grid compact"><article class="stat-card"><p>Savings rate</p><h2 id="reportSavings">0%</h2></article><article class="stat-card"><p>Average daily spending</p><h2 id="reportAverage">₹0</h2></article><article class="stat-card"><p>Largest expense</p><h2 id="reportLargest">₹0</h2></article></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-head"><h3>Income vs expenses</h3></div><canvas id="incomeExpenseChart" height="240"></canvas></article><article class="panel"><div class="panel-head"><h3>Category spending</h3></div><canvas id="categoryChart" height="240"></canvas></article></div>
+        <article class="panel report-table-panel"><div class="panel-head"><h3>Monthly comparison</h3></div><div id="monthlyComparison"></div></article>
+      </section>
+      <section class="view" id="view-goals"><div class="section-head"><div><p class="eyebrow">Future plans</p><h2>Savings goals</h2></div><button class="primary-button" data-modal="goal">＋ Add goal</button></div><div class="card-grid" id="goalsGrid"></div></section>
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <article class="panel"><h3>Preferences</h3><form id="settingsForm"><label>Currency<select name="currency"><option value="INR">Indian Rupee (₹)</option><option value="USD">US Dollar ($)</option><option value="EUR">Euro (€)</option><option value="GBP">British Pound (£)</option></select></label><label>Date format<select name="dateFormat"><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="MM/DD/YYYY">MM/DD/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></label><label>Default account<select name="defaultAccount" id="defaultAccountSetting"></select></label><button class="primary-button" type="submit">Save preferences</button></form></article>
+          <article class="panel"><h3>Backup & restore</h3><p class="muted">Export a complete JSON backup or download transactions as CSV.</p><div class="settings-actions"><button class="secondary-button" id="exportJson">Export JSON</button><button class="secondary-button" id="exportCsv">Export CSV</button><label class="secondary-button" for="importJson">Import backup</label><input id="importJson" type="file" accept=".json,application/json" hidden></div><p class="warning">IndexedDB is local browser storage. It is not encrypted by this app. Back up important records regularly.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Add item</h2><button class="icon-button" id="closeModal" aria-label="Close dialog">×</button></div><div id="modalBody"></div></div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
